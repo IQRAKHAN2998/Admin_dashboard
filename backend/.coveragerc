@@ -1,0 +1,10 @@
+# Coverage for the service layer (NOTES.md Step 7 target: at least 90%).
+# Run from backend/:  pytest --cov --cov-report=term-missing
+
+[run]
+source = app/services
+branch = True
+
+[report]
+show_missing = True
+fail_under = 90

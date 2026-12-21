@@ -1,0 +1,29 @@
+# PostgreSQL for local development and tests.
+# Usage (from the project root): docker compose up -d
+# Values come from the .env file in this folder. Create it from .env.example first.
+
+name: admin-dashboard
+
+services:
+  db:
+    image: postgres:16
+    container_name: admin-dashboard-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${DB_USER:-postgres}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD in .env before running docker compose}
+      POSTGRES_DB: ${DB_NAME:-admin_dashboard}
+    ports:
+      - "${DB_PORT:-5432}:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      # Runs once, when the pgdata volume is first created (creates the test database).
+      - ./docker/postgres/init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER:-postgres} -d ${DB_NAME:-admin_dashboard}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  pgdata:

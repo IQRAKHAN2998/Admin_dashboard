@@ -1,0 +1,41 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# Node / Frontend
+node_modules/
+frontend/dist/
+frontend/*.local
+frontend/playwright-report/
+frontend/test-results/
+frontend/e2e/.auth/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Environment
+.env
+.env.*
+!.env.example
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.log
+
+dist/
+# Generated and accidental files
+.coverage
+**/.coverage
+backend/pip
+frontend/npm
+frontend/tsc
+frontend/admin-dashboard-frontend@0.1.0
+backend/app/main_step4_backup.py
+admin_dashboard_phase6_step2_frontend/
